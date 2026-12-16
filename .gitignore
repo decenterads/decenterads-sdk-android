@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+gradle.properties.local
+.idea/
+*.iml
+.DS_Store
+# signing keys never go into the repository (keys/public-gpg.asc is the public one)
+*.gpg
+secring.*
+keys/*private*

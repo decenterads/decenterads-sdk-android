@@ -1,0 +1,5 @@
+# JitPack builds a tag on demand: implementation("com.github.decenterads:decenterads-sdk-android:v1.2.0")
+jdk:
+  - openjdk17
+install:
+  - ./gradlew :sdk:publishReleasePublicationToMavenLocal :consent:publishReleasePublicationToMavenLocal --no-daemon --stacktrace

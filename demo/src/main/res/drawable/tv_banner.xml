@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android TV launcher banner (320x180 dp) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="0" android:startColor="#4F46E5" android:endColor="#7C3AED" />
+            <size android:width="320dp" android:height="180dp" />
+        </shape>
+    </item>
+</layer-list>

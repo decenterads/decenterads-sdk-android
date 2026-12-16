@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: android-actions/setup-android@v3
+
+      - name: Version
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Test, build, sign
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: ./gradlew :sdk:testDebugUnitTest :sdk:assembleRelease :consent:assembleRelease :sdk:centralBundle --no-daemon
+
+      - name: Release check (tag, changelog, AAR, POM, no secrets)
+        run: python3 scripts/release_check.py --tag "$GITHUB_REF_NAME" --aar sdk/build/outputs/aar/sdk-release.aar --staging sdk/build/staging
+
+      - name: Upload to Maven Central
+        env:
+          USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          SIGNED: ${{ secrets.SIGNING_KEY != '' }}
+        run: |
+          if [ -z "$USERNAME" ] || [ "$SIGNED" != "true" ]; then
+            echo "::warning::Maven Central secrets not set: upload skipped (see RELEASE.md)"
+            exit 0
+          fi
+          TOKEN=$(printf '%s:%s' "$USERNAME" "$PASSWORD" | base64 -w0)
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -F "bundle=@sdk/build/central/central-bundle-$VERSION.zip" \
+            "https://central.sonatype.com/api/v1/publisher/upload?name=decenterads-sdk-$VERSION&publishingType=AUTOMATIC"
+
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp sdk/build/outputs/aar/sdk-release.aar "decenterads-sdk-$VERSION.aar"
+          cp consent/build/outputs/aar/consent-release.aar "decenterads-sdk-consent-$VERSION.aar"
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" "decenterads-sdk-$VERSION.aar" "decenterads-sdk-consent-$VERSION.aar" --title "decenterads SDK $VERSION" --notes-file notes.md

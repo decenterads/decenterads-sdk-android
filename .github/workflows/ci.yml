@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: android-actions/setup-android@v3
+      - name: Test and build
+        run: ./gradlew :sdk:testDebugUnitTest :sdk:assembleRelease :consent:assembleRelease :demo:assembleDebug :sdk:publishReleasePublicationToStagingRepository :consent:publishReleasePublicationToStagingRepository --no-daemon
+      - name: Release check
+        run: python3 scripts/release_check.py --aar sdk/build/outputs/aar/sdk-release.aar --staging sdk/build/staging
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdk
+          path: |
+            sdk/build/outputs/aar/sdk-release.aar
+            consent/build/outputs/aar/consent-release.aar
+            sdk/build/reports/tests/
