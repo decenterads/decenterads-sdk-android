@@ -53,6 +53,8 @@ separate optional module.
 
 ## Installation
 
+Version 1.0.0. Gradle (Maven Central):
+
 ```kotlin
 repositories {
     google()
