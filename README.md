@@ -81,7 +81,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         DecenterAds.debugLogging = true // Logcat while integrating, tag "DecenterAds"
-        DecenterAds.start(this, appKey = "my-app", serverUrl = "https://ssp.decenterads.com")
+        DecenterAds.start(this, appKey = "my-app", serverUrl = "https://sdk.dcntr-ads.com")
     }
 }
 ```
@@ -187,7 +187,7 @@ python3 scripts/release_check.py
 ## Support
 
 Send the Doctor report (`report.toJson()`) and Logcat output with `DecenterAds.debugLogging = true`
-(tag `DecenterAds`). Bugs and feature requests: GitHub Issues. Questions: sdk@decenterads.com.
+(tag `DecenterAds`). Bugs and feature requests: GitHub Issues. Questions: support@decenterads.com.
 
 ## License
 

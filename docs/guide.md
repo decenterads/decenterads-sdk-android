@@ -32,7 +32,7 @@ In the SSP admin:
 Once, in `Application.onCreate()`. It returns immediately; the SDK loads its remote settings in the background.
 
 ```kotlin
-DecenterAds.start(this, appKey = "my-app", serverUrl = "https://ssp.decenterads.com",
+DecenterAds.start(this, appKey = "my-app", serverUrl = "https://sdk.dcntr-ads.com",
     trackingUrl = "https://track.decenterads.com") // optional: requests with the advertising ID go only there
 ```
 
@@ -193,7 +193,7 @@ Every public call works from Java. Listeners are interfaces with default methods
 
 ```java
 DecenterAds.setDebugLogging(true);
-DecenterAds.start(app, "my-app", "https://ssp.decenterads.com");
+DecenterAds.start(app, "my-app", "https://sdk.dcntr-ads.com");
 
 BannerView banner = new BannerView(activity, "home_banner", BannerSize.BANNER_320x50);
 banner.setListener(new BannerListener() {

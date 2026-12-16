@@ -22,7 +22,7 @@ final class JavaUsage {
 
     static void start(Application app) {
         DecenterAds.setDebugLogging(true);
-        DecenterAds.start(app, "my-app", "https://ssp.decenterads.com");
+        DecenterAds.start(app, "my-app", "https://sdk.dcntr-ads.com");
         DecenterAds.runDoctor(app, report -> Log.d("Doctor", report.toString()));
     }
 

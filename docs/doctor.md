@@ -25,7 +25,7 @@ No advertising ID, no user data.
 ```
 decenterads SDK 1.2.0 Doctor: WARN
 [PASS] SDK started, appKey=my-app
-[PASS] server uses https: https://ssp.decenterads.com
+[PASS] server uses https: https://sdk.dcntr-ads.com
 [INFO] no trackingUrl: requests with the advertising ID go to serverUrl
 [PASS] INTERNET and ACCESS_NETWORK_STATE declared
 [PASS] AD_ID declared: the advertising ID can be used

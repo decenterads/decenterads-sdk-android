@@ -11,7 +11,7 @@ import java.net.URL
 /**
  * Entry point. Call [start] once, in `Application.onCreate()`.
  *
- *     DecenterAds.start(this, appKey = "my-app", serverUrl = "https://ssp.decenterads.com")
+ *     DecenterAds.start(this, appKey = "my-app", serverUrl = "https://sdk.dcntr-ads.com")
  */
 object DecenterAds {
     /** Goes to OpenRTB `imp.displaymanager` / `displaymanagerver`. */
