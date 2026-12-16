@@ -16,6 +16,8 @@ jobs:
           java-version: '17'
           cache: gradle
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ''
       - name: Test and build
         run: ./gradlew :sdk:testDebugUnitTest :sdk:assembleRelease :consent:assembleRelease :demo:assembleDebug :sdk:publishReleasePublicationToStagingRepository :consent:publishReleasePublicationToStagingRepository --no-daemon
       - name: Release check
