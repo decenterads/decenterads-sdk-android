@@ -11,11 +11,14 @@ import java.net.URL
 /**
  * Entry point. Call [start] once, in `Application.onCreate()`.
  *
- *     DecenterAds.start(this, appKey = "my-app", serverUrl = "https://sdk.dcntr-ads.com")
+ *     DecenterAds.start(this, appKey = "my-app")
  */
 object DecenterAds {
     /** Goes to OpenRTB `imp.displaymanager` / `displaymanagerver`. */
     const val NAME = "decenterads"
+
+    /** DecenterAds SSP base URL; [start] uses it when called without a `serverUrl`. */
+    const val DEFAULT_SERVER_URL = "https://sdk.dcntr-ads.com"
     @JvmField
     val VERSION: String = BuildConfig.SDK_VERSION
     internal const val TAG = "DecenterAds"
@@ -40,15 +43,19 @@ object DecenterAds {
     internal var config: Config? = null
         private set
 
+    /** Whether [start] has run and was accepted. Ad requests fail with code 1000 until this is true. */
+    @get:JvmStatic
+    val isStarted: Boolean get() = config != null
+
     /**
      * @param appKey app key issued by the SSP
-     * @param serverUrl SSP base URL. Must be https; plain http works only in debuggable builds.
+     * @param serverUrl SSP base URL, [DEFAULT_SERVER_URL] by default. Must be https; plain http works only in debuggable builds.
      * @param trackingUrl optional second hostname of the SSP; when set, ad requests (they carry the GAID) go there
      * @return false when the start was refused (http server in a release build, or not the app's main process); ads then fail with 1000
      */
     @JvmStatic
     @JvmOverloads
-    fun start(context: Context, appKey: String, serverUrl: String, trackingUrl: String? = null): Boolean {
+    fun start(context: Context, appKey: String, serverUrl: String = DEFAULT_SERVER_URL, trackingUrl: String? = null): Boolean {
         val app = context.applicationContext as Application
         // Application.onCreate runs in every process of the app; a WebView started in a second one
         // can break the app's own WebView there (one data directory per process)

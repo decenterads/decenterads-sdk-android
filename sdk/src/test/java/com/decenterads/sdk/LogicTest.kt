@@ -204,7 +204,7 @@ class VastTest {
 class StartRulesTest {
     @Test
     fun httpOnlyInDebugBuilds() {
-        assertTrue(DecenterAds.isAllowed("https://ssp.decenterads.com", false))
+        assertTrue(DecenterAds.isAllowed("https://sdk.dcntr-ads.com", false))
         assertFalse(DecenterAds.isAllowed("http://10.0.2.2:8080", false))
         assertTrue(DecenterAds.isAllowed("http://10.0.2.2:8080", true))
         assertFalse(DecenterAds.isAllowed("ftp://x", true))

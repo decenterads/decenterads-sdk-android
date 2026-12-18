@@ -2,7 +2,7 @@
 
 ![Platform](https://img.shields.io/badge/platform-Android%207.0%2B%20(API%2024)-lightgrey)
 ![Language](https://img.shields.io/badge/Kotlin%20%2F%20Java-blueviolet)
-![Maven](https://img.shields.io/badge/Maven-com.decenterads%3Adecenterads--sdk%3A1.0.0-brightgreen)
+![Maven](https://img.shields.io/badge/Maven-com.decenterads%3Adecenterads--sdk%3A1.0.1-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 Ad SDK for Android. Banners (with refresh), interstitials, video, rewarded video, video ad
@@ -53,7 +53,7 @@ separate optional module.
 
 ## Installation
 
-Version 1.0.0. Gradle (Maven Central):
+Version 1.0.1. Gradle (Maven Central):
 
 ```kotlin
 repositories {
@@ -62,14 +62,14 @@ repositories {
 }
 
 dependencies {
-    implementation("com.decenterads:decenterads-sdk:1.0.0")
+    implementation("com.decenterads:decenterads-sdk:1.0.1")
     // consent form (Google UMP), only if you need it
-    implementation("com.decenterads:decenterads-sdk-consent:1.0.0")
+    implementation("com.decenterads:decenterads-sdk-consent:1.0.1")
 }
 ```
 
-JitPack also works: `com.github.decenterads:decenterads-sdk-android:v1.0.0` with
-`maven("https://jitpack.io")`. Or take `decenterads-sdk-1.0.0.aar` from the GitHub release and
+JitPack also works: `com.github.decenterads:decenterads-sdk-android:v1.0.1` with
+`maven("https://jitpack.io")`. Or take `decenterads-sdk-1.0.1.aar` from the GitHub release and
 add it with `implementation(files(...))`.
 
 ## Quick start
@@ -81,7 +81,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         DecenterAds.debugLogging = true // Logcat while integrating, tag "DecenterAds"
-        DecenterAds.start(this, appKey = "my-app", serverUrl = "https://sdk.dcntr-ads.com")
+        DecenterAds.start(this, appKey = "my-app")
     }
 }
 ```
