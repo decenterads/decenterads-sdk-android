@@ -15,7 +15,7 @@ import java.net.URL
  */
 object DecenterAds {
     /** Goes to OpenRTB `imp.displaymanager` / `displaymanagerver`. */
-    const val NAME = "decenterads"
+    const val NAME = "dcntrads"
 
     /** DecenterAds SSP base URL; [start] uses it when called without a `serverUrl`. */
     const val DEFAULT_SERVER_URL = "https://sdk.dcntr-ads.com"
